@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>УП.05.06 Разработка модели архитектуры информационной системы для интернет-магазина</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.5;
+            background-color: #f9f9f9;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        .section {
+            background-color: white;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #e8f4f8;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        .image-placeholder {
+            background-color: #eee;
+            padding: 40px;
+            text-align: center;
+            margin: 15px 0;
+            border: 1px dashed #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>УП05. Разработка модели архитектуры информационной системы для интернет-магазина</h1>
+
+    <div class="section">
+        <h2>1. Введение и Цели Архитектуры</h2>
+        <p><strong>Цель:</strong> Спроектировать масштабируемую, отказоустойчивую и безопасную архитектуру информационной системы интернет-магазина.</p>
+        
+        <p><strong>Ключевые архитектурные требования:</strong></p>
+        <ul>
+            <li>Производительность: Быстрое время отклика (<200 мс)</li>
+            <li>Масштабируемость: Горизонтальное масштабирование для пиковых нагрузок</li>
+            <li>Надежность: Целевой показатель доступности 99.9%</li>
+            <li>Безопасность: Защита данных пользователей и платежной информации</li>
+            <li>Поддерживаемость: Модульность системы</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>2. Высокоуровневая архитектура (Logical View)</h2>
+        <p>Система построена по <strong>многоуровневой (N-tier) архитектуре</strong></p>
+        <div class="image-placeholder">
+            [Изображение архитектуры системы]
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>3. Детализация компонентов и моделей</h2>
+        
+        <h3>3.1. Клиентский Уровень (Frontend)</h3>
+        <ul>
+            <li><strong>Модель:</strong> Single Page Application (SPA) на React.js</li>
+            <li><strong>Компоненты:</strong> ProductCatalog, ShoppingCart, CheckoutWizard, UserProfile</li>
+            <li><strong>Взаимодействие:</strong> REST API и WebSocket</li>
+        </ul>
+
+        <h3>3.2. Уровень представления (API Gateway)</h3>
+        <ul>
+            <li><strong>Модель:</strong> Единая точка входа (Nginx или AWS API Gateway)</li>
+            <li><strong>Функции:</strong> Маршрутизация, аутентификация, кэширование, Rate Limiting, логирование</li>
+        </ul>
+
+        <h3>3.3. Бизнес-уровень (Backend Services - Микросервисная архитектура)</h3>
+        
+        <table>
+            <tr>
+                <th>Сервис</th>
+                <th>Модель данных</th>
+                <th>Ответственность</th>
+                <th>API примеры</th>
+            </tr>
+            <tr>
+                <td>Сервис Пользователей</td>
+                <td>User, Profile, Address</td>
+                <td>Регистрация, аутентификация, управление профилем</td>
+                <td>POST /auth/login, GET /users/me</td>
+            </tr>
+            <tr>
+                <td>Сервис Каталога</td>
+                <td>Product, Category, Inventory, Review</td>
+                <td>Управление товарами, категориями, остатками</td>
+                <td>GET /products, GET /products/{id}</td>
+            </tr>
+            <tr>
+                <td>Сервис Поиска</td>
+                <td>Индекс в Elasticsearch</td>
+                <td>Полнотекстовый поиск, фасетная навигация</td>
+                <td>GET /search?q=query</td>
+            </tr>
+            <tr>
+                <td>Сервис Корзины</td>
+                <td>Cart, CartItem</td>
+                <td>Управление корзиной покупок</td>
+                <td>POST /cart/items, GET /cart</td>
+            </tr>
+            <tr>
+                <td>Сервис Заказов</td>
+                <td>Order, OrderItem</td>
+                <td>Процесс оформления заказа</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Сервис Платежей</td>
+                <td>Payment, Transaction</td>
+                <td>Интеграция с платежными шлюзами</td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>Сервис Уведомлений</td>
+                <td>EmailTemplate, SMS</td>
+                <td>Отправка email и SMS</td>
+                <td>-</td>
+            </tr>
+        </table>
+
+        <h3>3.4. Уровень данных (Data Layer)</h3>
+        <ul>
+            <li><strong>PostgreSQL:</strong> Основное реляционное хранилище</li>
+            <li><strong>Elasticsearch:</strong> Специализированное хранилище для поиска</li>
+            <li><strong>Redis:</strong> Кэширование, сессии, корзины, брокер сообщений</li>
+            <li><strong>Объектное хранилище (S3):</strong> Хранение изображений и файлов</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>4. Модель данных (Высокоуровневая ER-диаграмма)</h2>
+        <div class="image-placeholder">
+            [ER-диаграмма базы данных]
+        </div>
+        <p><strong>Ключевые сущности:</strong></p>
+        <ul>
+            <li>User: id, email, password_hash, created_at</li>
+            <li>Product: id, name, description, price, sku, category_id</li>
+            <li>Order: id, user_id, status, total_amount, created_at</li>
+            <li>OrderItem: id, order_id, product_id, quantity, price</li>
+            <li>Category: id, name, slug, parent_id</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>5. Модель развертывания (Deployment View)</h2>
+        <ul>
+            <li><strong>Контейнеризация:</strong> Docker-контейнеры</li>
+            <li><strong>Оркестрация:</strong> Kubernetes или Docker Swarm</li>
+            <li><strong>Балансировщик нагрузки:</strong> Nginx Ingress Controller или AWS ALB</li>
+            <li><strong>CI/CD:</strong> Автоматизированный пайплайн (GitLab CI/CD)</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>6. Обоснование ключевых архитектурных решений</h2>
+        <ul>
+            <li><strong>Микросервисы против Монолита:</strong> Независимое масштабирование и разработка</li>
+            <li><strong>Асинхронная коммуникация:</strong> Повышение отказоустойчивости через брокер сообщений</li>
+            <li><strong>Разделение БД для чтения и записи (CQRS):</strong> Оптимизация производительности поиска</li>
+            <li><strong>Кэширование на всех уровнях:</strong> Снижение нагрузки на бэкенд и БД</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Заключение</h2>
+        <p>Предложенная модель архитектуры представляет собой современное, robust-решение для интернет-магазина. Она построена на принципах микросервисной архитектуры, что обеспечивает высокую степень масштабируемости, отказоустойчивости и поддерживаемости.</p>
+    </div>
+
+</body>
+</html>

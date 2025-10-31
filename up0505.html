@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>УП.05.05 Обоснование выбора средств для интернет-магазина</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.5;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #f2f2f2;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Обоснование выбора средств проектирования системы интернет-магазина</h1>
+    
+    <div class="section">
+        <h2>Введение</h2>
+        <p>Целью проекта является создание надежного, масштабируемого и удобного интернет-магазина.</p>
+        <p>Ключевые требования:</p>
+        <ul>
+            <li>Функциональность</li>
+            <li>Производительность</li>
+            <li>Масштабируемость</li>
+            <li>Безопасность</li>
+            <li>Стоимость владения</li>
+            <li>Сроки выхода на рынок</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>1. Бэкенд (Server-Side)</h2>
+        <p><strong>Выбор:</strong> Python/Django</p>
+        <p><strong>Обоснование:</strong></p>
+        <ul>
+            <li>Скорость разработки</li>
+            <li>Безопасность</li>
+            <li>Надежность и структура</li>
+            <li>Экосистема</li>
+            <li>Масштабируемость</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>2. Фронтенд (Client-Side)</h2>
+        <p><strong>Выбор:</strong> React.js</p>
+        <p><strong>Обоснование:</strong></p>
+        <ul>
+            <li>Интерактивность и UX</li>
+            <li>Компонентный подход</li>
+            <li>Производительность</li>
+            <li>Сильное сообщество</li>
+            <li>Возможность использовать Next.js</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>3. База данных</h2>
+        <p><strong>Выбор:</strong> PostgreSQL</p>
+        <p><strong>Обоснование:</strong></p>
+        <ul>
+            <li>Надежность и соответствие ACID</li>
+            <li>Богатый функционал</li>
+            <li>Масштабируемость</li>
+            <li>Бесплатность</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>4. Кэширование</h2>
+        <p><strong>Выбор:</strong> Redis</p>
+        <p><strong>Обоснование:</strong></p>
+        <ul>
+            <li>Скорость</li>
+            <li>Кэширование страниц и фрагментов</li>
+            <li>Корзина покупок</li>
+            <li>Очереди задач</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>5. Поиск</h2>
+        <p><strong>Выбор:</strong> Elasticsearch</p>
+        <p><strong>Обоснование:</strong></p>
+        <ul>
+            <li>Полнотекстовый поиск</li>
+            <li>Фильтрация и фасетный поиск</li>
+            <li>Производительность</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>6. Хостинг и развертывание</h2>
+        <p><strong>Выбор:</strong> Docker + AWS / VPS (Selectel)</p>
+        <p><strong>Обоснование:</strong></p>
+        <ul>
+            <li>Контейнеризация (Docker)</li>
+            <li>Облачная платформа / VPS</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Сводная таблица технологического стека</h2>
+        <table>
+            <tr>
+                <th>Компонент системы</th>
+                <th>Выбранная технология</th>
+                <th>Альтернативы</th>
+                <th>Ключевая причина выбора</th>
+            </tr>
+            <tr>
+                <td>Бэкенд-фреймворк</td>
+                <td>Python / Django</td>
+                <td>Node.js, Laravel, .NET</td>
+                <td>Скорость разработки, встроенная безопасность</td>
+            </tr>
+            <tr>
+                <td>Фронтенд-фреймворк</td>
+                <td>React.js</td>
+                <td>Vue.js, Angular</td>
+                <td>Интерактивность, компонентный подход</td>
+            </tr>
+            <tr>
+                <td>База данных</td>
+                <td>PostgreSQL</td>
+                <td>MySQL, MongoDB</td>
+                <td>Надежность (ACID), богатый функционал</td>
+            </tr>
+            <tr>
+                <td>Кэширование / Очереди</td>
+                <td>Redis</td>
+                <td>Memcached, RabbitMQ</td>
+                <td>Скорость, универсальность</td>
+            </tr>
+            <tr>
+                <td>Поисковая система</td>
+                <td>Elasticsearch</td>
+                <td>Apache Solr, Sphinx</td>
+                <td>Быстрый и релевантный поиск</td>
+            </tr>
+            <tr>
+                <td>Контейнеризация</td>
+                <td>Docker</td>
+                <td>-</td>
+                <td>Изоляция, переносимость</td>
+            </tr>
+            <tr>
+                <td>Хостинг / Cloud</td>
+                <td>AWS / VPS (Selectel)</td>
+                <td>Google Cloud, Azure</td>
+                <td>Гибкость, масштабируемость</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Заключение</h2>
+        <p>Предложенный технологический стек представляет собой сбалансированное и современное решение для проектирования интернет-магазина.</p>
+    </div>
+
+</body>
+</html>
